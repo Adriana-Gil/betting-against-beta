@@ -20,7 +20,7 @@ df_returns['BAB_Strategy'] = 0.0
 
 for _, row in df_betas.iterrows():
     stock_name = row['Stock']
-    weight = row['Stock_Weight']
+    weight = row['Stocks_Weight']
 
     # Add the profit/loss of this specific stock to our total strategy directly
     # Fill missing daily returns with 0 to prevent NaN propagation across the portfolio
@@ -49,6 +49,7 @@ print(df_returns)
 # SAVE THE FINAL BACKTESTING RESULTS
 
 results_path = Path('results') / 'final_strategy_results.csv'
+results_path.parent.mkdir(parents=True, exist_ok=True)
 # Keep index=True (default) so the 'Date' index is preserved in the output CSV
 df_returns.to_csv(results_path)
 print(f"Backtesting results successfully saved in '{results_path}'!")

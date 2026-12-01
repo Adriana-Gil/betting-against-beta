@@ -24,6 +24,7 @@ df_returns = df_prices.pct_change(fill_method=None)
 
 # Save daily returns for future steps
 folder_path = Path('intermediary_steps')
+folder_path.mkdir(parents=True, exist_ok=True)
 daily_returns_path = folder_path / 'daily_returns.csv'
 df_returns.to_csv(daily_returns_path)
 
@@ -37,7 +38,6 @@ stock_returns = df_returns.drop(columns=['INDEX'])
 # CALCULATE BETA FOR EACH STOCK
 
 betas = {}
-var_market = market_returns.var()
 
 for col in stock_returns.columns:
 
